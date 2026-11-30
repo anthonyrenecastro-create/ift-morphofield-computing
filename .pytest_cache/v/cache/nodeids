@@ -1,0 +1,11 @@
+[
+  "tests/test_morphofield.py::test_1d",
+  "tests/test_morphofield.py::test_api",
+  "tests/test_morphofield.py::test_invalid",
+  "tests/test_morphofield.py::test_mesh",
+  "tests/test_morphofield.py::test_run[adaptive]",
+  "tests/test_morphofield.py::test_run[fixed]",
+  "tests/test_morphofield.py::test_spd",
+  "tests/test_morphofield.py::test_stability",
+  "tests/test_morphofield.py::test_vector"
+]
