@@ -1,0 +1,18 @@
+# Render Blueprint — IFT Morphofield Computing (FastAPI + Dockerfile).
+# In Render: New > Blueprint > connect repo anthonyrenecastro-create/ift-morphofield-computing.
+# Render builds the Dockerfile, then runs it; the patched CMD below listens on
+# Render's $PORT (falls back to 8000 locally). No secrets needed: the API has
+# no credentials by design — see the warning in the handoff note.
+# Free plan: the service spins down after ~15 min idle, so the first load
+# after a pause is slow; move to a paid plan if it needs to stay warm.
+services:
+  - type: web
+    name: ift-morphofield-computing
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
